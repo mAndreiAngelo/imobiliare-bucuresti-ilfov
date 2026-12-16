@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ro" data-radacina="../" data-imobile="date/imobile.json?v=84e7f390">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; img-src &#x27;self&#x27; data: https://tile.openstreetmap.org; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Harta imobilelor de vânzare | Imobiliare București-Ilfov</title>
+<meta name="description" content="Vezi pe hartă apartamentele, terenurile, spațiile comerciale și halele de vânzare din București și Ilfov.">
+<meta property="og:title" content="Harta imobilelor de vânzare | Imobiliare București-Ilfov">
+<meta property="og:description" content="Vezi pe hartă apartamentele, terenurile, spațiile comerciale și halele de vânzare din București și Ilfov.">
+<meta property="og:locale" content="ro_RO">
+<meta name="theme-color" content="#1f5a41">
+
+<link rel="icon" href="../imagini/sigla.svg" type="image/svg+xml">
+<script src="../js/start.js?v=a7ac1be5"></script>
+<link rel="stylesheet" href="../css/culori.css?v=6aa08a52">
+<link rel="stylesheet" href="../vendor/leaflet/leaflet.css?v=a7837102">
+<link rel="stylesheet" href="../vendor/leaflet.markercluster/MarkerCluster.css?v=614dea0a">
+<link rel="stylesheet" href="../css/site.css?v=d48b1b9f">
+</head>
+<body>
+<a class="sari" href="#continut">Sari la conținut</a>
+<p class="banda-demo"><strong>Date demonstrative.</strong> Imobilele, prețurile și agențiile sunt fictive.</p>
+<header class="antet">
+  <div class="lat antet-rand">
+    <a class="marca" href="../"><img src="../imagini/sigla.svg" alt="" width="32" height="32"><span>Imobiliare București-Ilfov</span></a>
+    <button type="button" class="buton-meniu" aria-expanded="false" aria-controls="meniu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Meniu</span></button>
+    <nav class="meniu" id="meniu" aria-label="Meniul principal"><ul><li><a href="../apartamente/">Apartamente</a></li><li><a href="../terenuri/">Terenuri</a></li><li><a href="../spatii-comerciale/">Spații comerciale</a></li><li><a href="../hale/">Hale</a></li><li><a href="../harta/" aria-current="page">Hartă</a></li><li><a href="../buget/">Găsește după buget</a></li><li><a href="../ghid/">Ghid</a></li></ul></nav>
+  </div>
+</header>
+<main id="continut" class="lat" tabindex="-1">
+<nav class="firimituri" aria-label="Unde te afli"><ol><li><a href="../">Acasă</a></li><li aria-current="page">Hartă</li></ol></nav>
+<h1>Harta imobilelor</h1>
+<form class="filtre-harta" id="filtre">
+  <fieldset class="pastile"><legend class="ascuns">Tip de imobil</legend><label class="pastila"><input type="checkbox" name="tip" value="apartament" data-camp="cat" data-op="una"><span>Apartamente</span></label><label class="pastila"><input type="checkbox" name="tip" value="teren" data-camp="cat" data-op="una"><span>Terenuri</span></label><label class="pastila"><input type="checkbox" name="tip" value="spatiu-comercial" data-camp="cat" data-op="una"><span>Spații comerciale</span></label><label class="pastila"><input type="checkbox" name="tip" value="hala" data-camp="cat" data-op="una"><span>Hale industriale</span></label></fieldset>
+  <div class="filtre-harta-rand">
+    <label class="camp"><span>Zonă</span><select name="zona" data-camp="zona_cod" data-op="una"><option value="">Toate zonele</option><optgroup label="București"><option value="sector-1">Sector 1</option><option value="sector-2">Sector 2</option><option value="sector-3">Sector 3</option><option value="sector-4">Sector 4</option><option value="sector-5">Sector 5</option><option value="sector-6">Sector 6</option></optgroup><optgroup label="Ilfov"><option value="afumati">Afumați</option><option value="bragadiru">Bragadiru</option><option value="buftea">Buftea</option><option value="chitila">Chitila</option><option value="corbeanca">Corbeanca</option><option value="domnesti">Domnești</option><option value="dragomiresti-vale">Dragomirești-Vale</option><option value="glina">Glina</option><option value="jilava">Jilava</option><option value="magurele">Măgurele</option><option value="moara-vlasiei">Moara Vlăsiei</option><option value="otopeni">Otopeni</option><option value="pantelimon">Pantelimon</option><option value="popesti-leordeni">Popești-Leordeni</option><option value="snagov">Snagov</option><option value="stefanestii-de-jos">Ștefăneștii de Jos</option><option value="voluntari">Voluntari</option></optgroup></select></label>
+    <label class="camp"><span>Preț de la</span><span class="cu-unitate"><input type="text" inputmode="numeric" autocomplete="off" name="pret_min" data-camp="pret_eur" data-op="min" data-mii><span>€</span></span></label>
+    <label class="camp"><span>Preț până la</span><span class="cu-unitate"><input type="text" inputmode="numeric" autocomplete="off" name="pret_max" data-camp="pret_eur" data-op="max" data-mii><span>€</span></span></label>
+    <label class="camp"><span>Suprafață de la</span><span class="cu-unitate"><input type="text" inputmode="numeric" autocomplete="off" name="sup_min" data-camp="sup" data-op="min" data-mii><span>mp</span></span></label>
+    <button type="button" class="buton-text" data-sterge>Șterge filtrele</button>
+  </div>
+</form>
+<p id="numar" role="status"></p>
+<div class="harta-pagina">
+  <div class="harta harta-mare" id="harta" role="region" aria-label="Harta imobilelor"></div>
+  <section class="harta-lista" aria-label="Imobilele de pe hartă"><ul id="lista-harta"></ul>
+    <div class="stare-goala" id="fara-rezultate" hidden><h2>Niciun imobil nu corespunde filtrelor</h2><button type="button" class="buton" data-sterge>Șterge filtrele</button></div></section>
+</div>
+<p class="mic">Pozițiile marcate „Locație aproximativă” arată zona imobilului, nu adresa lui.</p>
+<noscript><p class="atentie">Harta are nevoie de JavaScript. Anunțurile se văd și în listele pe categorii.</p></noscript>
+
+</main>
+<footer class="subsol">
+  <div class="lat">
+    <div class="subsol-coloane">
+      <section><h2>Imobiliare București-Ilfov</h2>
+        <p>Date actualizate la 16 decembrie 2026.</p>
+        <p>Firma: <span class="de-completat">de completat</span><br>CUI: <span class="de-completat">de completat</span><br>Email: <span class="de-completat">de completat</span></p></section>
+      <section><h2>Imobile</h2><ul><li><a href="../apartamente/">Apartamente</a></li><li><a href="../terenuri/">Terenuri</a></li><li><a href="../spatii-comerciale/">Spații comerciale</a></li><li><a href="../hale/">Hale industriale</a></li></ul></section>
+      <section><h2>Caută mai ușor</h2><ul><li><a href="../harta/">Hartă</a></li><li><a href="../buget/">Găsește după buget</a></li><li><a href="../ghid/">Ghid de clasificare</a></li></ul></section>
+      <section><h2>Informații</h2><ul><li><a href="../despre/">Despre</a></li><li><a href="../contact/">Contact</a></li><li><a href="../termeni/">Termeni</a></li><li><a href="../confidentialitate/">Confidențialitate</a></li><li><a href="../cookies/">Cookies</a></li></ul></section>
+    </div>
+    <p class="subsol-nota">Prețurile sunt cele comunicate de agenții și se pot schimba. Confirmă prețul și regimul TVA înainte de orice decizie.</p>
+  </div>
+</footer>
+<script src="../vendor/leaflet/leaflet.js?v=dc71f8a6"></script>
+<script src="../vendor/leaflet.markercluster/leaflet.markercluster.js?v=b1ef34cc"></script>
+<script src="../js/comun.js?v=36a1d00b"></script>
+<script src="../js/harta-baza.js?v=275e772a"></script>
+<script src="../js/filtrare.js?v=f09d2547"></script>
+<script src="../js/formular.js?v=157089bb"></script>
+<script src="../js/harta.js?v=e3fa541b"></script>
+</body>
+</html>

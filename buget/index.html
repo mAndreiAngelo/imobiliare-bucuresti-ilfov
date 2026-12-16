@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ro" data-radacina="../" data-imobile="date/imobile.json?v=84e7f390">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; img-src &#x27;self&#x27; data: https://tile.openstreetmap.org; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; script-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Găsește după buget | Imobiliare București-Ilfov</title>
+<meta name="description" content="Alege bugetul și tipul de imobil și primești cel mult șase recomandări, fiecare cu explicația ei.">
+<meta property="og:title" content="Găsește după buget | Imobiliare București-Ilfov">
+<meta property="og:description" content="Alege bugetul și tipul de imobil și primești cel mult șase recomandări, fiecare cu explicația ei.">
+<meta property="og:locale" content="ro_RO">
+<meta name="theme-color" content="#1f5a41">
+
+<link rel="icon" href="../imagini/sigla.svg" type="image/svg+xml">
+<script src="../js/start.js?v=a7ac1be5"></script>
+<link rel="stylesheet" href="../css/culori.css?v=6aa08a52">
+<link rel="stylesheet" href="../css/site.css?v=d48b1b9f">
+</head>
+<body>
+<a class="sari" href="#continut">Sari la conținut</a>
+<p class="banda-demo"><strong>Date demonstrative.</strong> Imobilele, prețurile și agențiile sunt fictive.</p>
+<header class="antet">
+  <div class="lat antet-rand">
+    <a class="marca" href="../"><img src="../imagini/sigla.svg" alt="" width="32" height="32"><span>Imobiliare București-Ilfov</span></a>
+    <button type="button" class="buton-meniu" aria-expanded="false" aria-controls="meniu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Meniu</span></button>
+    <nav class="meniu" id="meniu" aria-label="Meniul principal"><ul><li><a href="../apartamente/">Apartamente</a></li><li><a href="../terenuri/">Terenuri</a></li><li><a href="../spatii-comerciale/">Spații comerciale</a></li><li><a href="../hale/">Hale</a></li><li><a href="../harta/">Hartă</a></li><li><a href="../buget/" aria-current="page">Găsește după buget</a></li><li><a href="../ghid/">Ghid</a></li></ul></nav>
+  </div>
+</header>
+<main id="continut" class="lat" tabindex="-1">
+<nav class="firimituri" aria-label="Unde te afli"><ol><li><a href="../">Acasă</a></li><li aria-current="page">Găsește după buget</li></ol></nav>
+<div class="cap-lista"><div><h1>Găsește după buget</h1><p class="discret">Alege suma și tipul de imobil. Primești cel mult șase recomandări, fiecare cu motivul ei.</p></div></div>
+<div class="buget">
+  <form id="buget" class="buget-form" novalidate>
+    <fieldset class="pastile"><legend>Tip de imobil</legend><label class="pastila"><input type="radio" name="tip" value="apartament" checked><span>Apartament</span></label><label class="pastila"><input type="radio" name="tip" value="teren"><span>Teren</span></label><label class="pastila"><input type="radio" name="tip" value="spatiu-comercial"><span>Spațiu comercial</span></label><label class="pastila"><input type="radio" name="tip" value="hala"><span>Hală</span></label></fieldset>
+    <div class="camp"><label for="suma">Buget maxim</label>
+      <span class="cu-unitate suma"><input type="text" id="suma" name="buget" inputmode="numeric" autocomplete="off" aria-describedby="limite eroare-suma" data-mii><span>€</span></span>
+      <input type="range" id="cursor" aria-label="Buget maxim, cursor">
+      <p class="mic" id="limite"></p><p class="eroare" id="eroare-suma" role="alert" hidden></p></div>
+    <fieldset class="zone"><legend>Zonă <small>opțional</small></legend><div id="zone"></div></fieldset>
+    <label class="camp"><span>Suprafață minimă <small>opțional</small></span><span class="cu-unitate"><input type="text" name="suprafata" inputmode="numeric" autocomplete="off" data-mii><span>mp</span></span></label>
+    <label class="camp" id="camp-camere"><span>Camere <small>opțional</small></span><select name="camere"><option value="">Oricâte</option><option value="1">1, garsonieră</option><option value="2">2 camere</option><option value="3">3 camere</option><option value="4">4 sau mai multe</option></select></label>
+    <label class="camp"><span>Scop <small>opțional</small></span><select name="scop"><option value="">Nu contează</option><option value="locuit">Locuit</option><option value="investitie">Investiție</option><option value="afacere">Afacere</option></select></label>
+    <button class="buton" type="submit">Arată recomandările</button>
+    <p class="mic">Bugetul rămâne în browserul tău. Nu se trimite și nu se salvează.</p>
+  </form>
+  <div class="buget-rezultate" id="rezultate" aria-live="polite" tabindex="-1">
+    <div class="stare-goala" id="inceput"><h2>Recomandările apar aici</h2><p>Scrie bugetul sau mută cursorul, apoi apasă „Arată recomandările”.</p></div>
+  </div>
+</div>
+<section class="cum" id="cum-alegem"><h2>Cum alegem</h2>
+  <p>Păstrăm anunțurile active de tipul ales, în limita bugetului și a filtrelor tale. Apoi le ordonăm după patru criterii:</p>
+  <ol>
+    <li><strong>Prețul pe metru pătrat</strong>, comparat cu mediana anunțurilor similare de pe site. Contează cel mai mult. Comparația apare numai dacă există cel puțin opt anunțuri similare.</li>
+    <li><strong>Suprafața</strong>, față de celelalte anunțuri care se potrivesc.</li>
+    <li><strong>Cât de complet este anunțul</strong>, inclusiv dacă are fotografii.</li>
+    <li><strong>Noutatea</strong>, față de data ultimei actualizări.</li>
+  </ol>
+  <p>Scopul ales schimbă puțin ordinea: la investiție urcă imobilele cu chirie cunoscută, la locuit apartamentele gata de mutat, la afacere cele cu folosiri posibile descrise în anunț. Un preț neobișnuit de mic nu urcă în listă, ci primește un avertisment. Nicio agenție nu plătește ca să apară aici.</p>
+  <p><strong>Recomandările sunt orientative și nu înlocuiesc o evaluare sau consultanță financiară.</strong></p>
+  <p><strong>Bugetul nu include taxele notariale, comisionul, TVA-ul neinclus și eventualele renovări.</strong></p>
+</section>
+<noscript><p class="atentie">Recomandările au nevoie de JavaScript. Poți căuta și în listele pe categorii.</p></noscript>
+
+</main>
+<footer class="subsol">
+  <div class="lat">
+    <div class="subsol-coloane">
+      <section><h2>Imobiliare București-Ilfov</h2>
+        <p>Date actualizate la 16 decembrie 2026.</p>
+        <p>Firma: <span class="de-completat">de completat</span><br>CUI: <span class="de-completat">de completat</span><br>Email: <span class="de-completat">de completat</span></p></section>
+      <section><h2>Imobile</h2><ul><li><a href="../apartamente/">Apartamente</a></li><li><a href="../terenuri/">Terenuri</a></li><li><a href="../spatii-comerciale/">Spații comerciale</a></li><li><a href="../hale/">Hale industriale</a></li></ul></section>
+      <section><h2>Caută mai ușor</h2><ul><li><a href="../harta/">Hartă</a></li><li><a href="../buget/">Găsește după buget</a></li><li><a href="../ghid/">Ghid de clasificare</a></li></ul></section>
+      <section><h2>Informații</h2><ul><li><a href="../despre/">Despre</a></li><li><a href="../contact/">Contact</a></li><li><a href="../termeni/">Termeni</a></li><li><a href="../confidentialitate/">Confidențialitate</a></li><li><a href="../cookies/">Cookies</a></li></ul></section>
+    </div>
+    <p class="subsol-nota">Prețurile sunt cele comunicate de agenții și se pot schimba. Confirmă prețul și regimul TVA înainte de orice decizie.</p>
+  </div>
+</footer>
+<script src="../js/comun.js?v=36a1d00b"></script>
+<script src="../js/buget-logica.js?v=5e4f57f1"></script>
+<script src="../js/buget.js?v=ba878106"></script>
+</body>
+</html>
